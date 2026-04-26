@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pramodya Dilrangi | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111;
+            --bg-tertiary: #1a1a1a;
+            --gold: #d4af37;
+            --gold-light: #e5c64c;
+            --text-primary: #f5f0e6;
+            --text-secondary: #888;
+            --text-muted: #555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 12px 5%;
+            background: rgba(10, 10, 10, 0.95);
+            box-shadow: 0 4px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.4s ease;
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s ease;
+            padding: 4px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title span {
+            color: var(--gold);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 50px;
+            max-width: 600px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            right: 10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .hero-image-wrapper {
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .hero-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--gold);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.3), 0 0 80px rgba(212, 175, 55, 0.1);
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 30px rgba(212, 175, 55, 0.3), 0 0 60px rgba(212, 175, 55, 0.1);
+            }
+            to {
+                box-shadow: 0 0 50px rgba(212, 175, 55, 0.5), 0 0 100px rgba(212, 175, 55, 0.2);
+            }
+        }
+
+        .hero-image-ring {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            width: 330px;
+            height: 330px;
+            border: 2px dashed rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-greeting {
+            font-size: 1.1rem;
+            color: var(--gold);
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hero-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            font-weight: 500;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 36px;
+            background: var(--gold);
+            color: var(--bg-primary);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            border: 2px solid var(--gold);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        /* ===== ABOUT ===== */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .about-image {
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 350px;
+            height: 350px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+
+        .about-content h2 span {
+            color: var(--gold);
+        }
+
+        .about-content p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .about-highlights {
+            display: flex;
+            gap: 40px;
+            margin-top: 32px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .highlight-item i {
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .highlight-item span {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        /* ===== ACHIEVEMENTS ===== */
+        .achievements-section {
+            background: var(--bg-secondary);
+            border-radius: 30px;
+            margin: 0 3%;
+            max-width: none;
+            padding: 100px 5%;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 100%;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            margin-right: auto;
+            padding-right: 60px;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+            padding-left: 60px;
+            text-align: left;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: var(--bg-tertiary);
+            padding: 28px;
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .timeline-content:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .timeline-year {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: var(--bg-primary);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 6px 18px;
+            border-radius: 20px;
+            z-index: 2;
+            top: 20px;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-year {
+            top: 20px;
+        }
+
+        .timeline-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .timeline-content ul {
+            list-style: none;
+        }
+
+        .timeline-content ul li {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            padding: 6px 0;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .timeline-content ul li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 0.8rem;
+        }
+
+        /* ===== LEADERSHIP ===== */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .leadership-card {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leadership-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .leadership-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .leadership-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .leadership-card i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: transform 0.4s ease;
+        }
+
+        .leadership-card:hover i {
+            transform: scale(1.1);
+        }
+
+        .leadership-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .leadership-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ===== AWARDS ===== */
+        .awards-section {
+            background: var(--bg-secondary);
+            border-radius: 30px;
+            margin: 0 3%;
+            max-width: none;
+            padding: 100px 5%;
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .award-badge {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.02));
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .award-badge::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .award-badge:hover::after {
+            opacity: 1;
+        }
+
+        .award-badge:hover {
+            border-color: var(--gold);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15);
+        }
+
+        .award-badge i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .award-badge h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== SPORTS ===== */
+        .sports-card {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            max-width: 500px;
+            margin: 40px auto 0;
+            transition: all 0.4s ease;
+        }
+
+        .sports-card:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .sports-card i {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+
+        .sports-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .sports-card p {
+            color: var(--text-secondary);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-section {
+            background: var(--bg-secondary);
+            border-radius: 30px;
+            margin: 0 3%;
+            max-width: none;
+            padding: 100px 5%;
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .contact-item i {
+            width: 48px;
+            height: 48px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item div {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .contact-item div strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .social-links a {
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--bg-primary);
+            transform: translateY(-3px);
+            border-color: var(--gold);
+        }
+
+        .contact-form {
+            flex: 1;
+            background: var(--bg-tertiary);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-primary);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--gold);
+            color: var(--bg-primary);
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 40px 5%;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 0.8s ease;
+        }
+
+        .slide-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: all 0.8s ease;
+        }
+
+        .slide-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s ease;
+        }
+
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 50px;
+            }
+
+            .hero-content {
+                order: -1;
+            }
+
+            .hero-desc {
+                margin: 0 auto 32px;
+            }
+
+            .about-container {
+                flex-direction: column;
+                gap: 50px;
+                text-align: center;
+            }
+
+            .about-image::before {
+                display: none;
+            }
+
+            .about-highlights {
+                justify-content: center;
+            }
+
+            .contact-container {
+                flex-direction: column;
+                gap: 50px;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px;
+                margin-right: 0;
+                padding-left: 30px;
+                padding-right: 30px;
+                text-align: left;
+            }
+
+            .timeline-year {
+                left: 20px;
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 300px;
+                height: 100vh;
+                background: var(--bg-secondary);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 30px;
+                transition: right 0.4s ease;
+                border-left: 1px solid rgba(212, 175, 55, 0.1);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-name {
+                font-size: 2.5rem;
+            }
+
+            .hero-image {
+                width: 220px;
+                height: 220px;
+            }
+
+            .hero-image-ring {
+                width: 250px;
+                height: 250px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-image img {
+                width: 280px;
+                height: 280px;
+            }
+
+            .about-highlights {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+            }
+
+            .achievements-section,
+            .awards-section,
+            .contact-section {
+                margin: 0 5%;
+                padding: 60px 5%;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-name {
+                font-size: 2rem;
+            }
+
+            .hero-tagline {
+                font-size: 1rem;
+            }
+
+            .about-content h2 {
+                font-size: 1.6rem;
+            }
+
+            .timeline-content {
+                padding: 20px !important;
+            }
+
+            .timeline-content h3 {
+                font-size: 1.1rem;
+            }
+
+            .timeline-content ul li {
+                font-size: 0.85rem;
+            }
+
+            .contact-form {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="#home" class="logo">PD.</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#achievements" class="nav-link">Achievements</a></li>
+            <li><a href="#leadership" class="nav-link">Leadership</a></li>
+            <li><a href="#awards" class="nav-link">Awards</a></li>
+            <li><a href="#sports" class="nav-link">Sports</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-image-wrapper slide-left">
+                <div class="hero-image-ring"></div>
+                <img src="https://lh3.googleusercontent.com/d/1-cgVAsn4iNJOIEHuDh5JJhAEhXHX75MJ" alt="Pramodya Dilrangi" class="hero-image">
+            </div>
+            <div class="hero-content slide-right">
+                <p class="hero-greeting">Hello, I am</p>
+                <h1 class="hero-name">Pramodya<br>Dilrangi</h1>
+                <p class="hero-tagline">Student Leader | Creative Writer | Academic Achiever</p>
+                <p class="hero-desc">A passionate and dedicated student with a proven track record of academic excellence, creative writing achievements, and impactful leadership roles. Committed to making a positive difference through purpose-driven action and continuous growth.</p>
+                <a href="#achievements" class="btn-primary">
+                    <span>View My Achievements</span>
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-container">
+            <div class="about-image slide-left">
+                <img src="https://lh3.googleusercontent.com/d/1-cgVAsn4iNJOIEHuDh5JJhAEhXHX75MJ" alt="Pramodya Dilrangi">
+            </div>
+            <div class="about-content slide-right">
+                <h2>Driven by Purpose,<br><span>Defined by Excellence</span></h2>
+                <p>I am Pramodya Dilrangi, a student who believes in the power of dedication, creativity, and leadership. Throughout my academic journey, I have consistently strived for excellence in every endeavor, from winning prestigious literary competitions to serving in key leadership positions.</p>
+                <p>My passion for language, literature, and social sciences has driven me to achieve remarkable results at zonal and provincial levels. Beyond academics, I have embraced leadership roles that have shaped my character and prepared me to inspire and guide others.</p>
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <i class="fas fa-crown"></i>
+                        <span>Leadership</span>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-pen-fancy"></i>
+                        <span>Creativity</span>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Academic Excellence</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements-section" id="achievements">
+        <h2 class="section-title fade-in">Academic <span>Achievements</span></h2>
+        <p class="section-subtitle fade-in">A timeline of my academic accomplishments from 2014 to 2019, showcasing dedication and excellence in language, literature, and social sciences.</p>
+        
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-year">2014</div>
+                <div class="timeline-content">
+                    <h3>2014 Achievements</h3>
+                    <ul>
+                        <li>භාෂා භාවිතය හා අවබෝධය – ප්‍රථම ස්ථානය (කලාප)</li>
+                        <li>මාතෘකානුකූල කාව්‍ය රචනා – ප්‍රථම ස්ථානය (කලාප)</li>
+                        <li>සමාජ විද්‍යාව – ප්‍රථම ස්ථානය (කලාප)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="timeline-item fade-in">
+                <div class="timeline-year">2015</div>
+                <div class="timeline-content">
+                    <h3>2015 Achievements</h3>
+                    <ul>
+                        <li>භාෂා භාවිතය හා අවබෝධය – ප්‍රථම ස්ථානය (කලාප)</li>
+                        <li>පද්‍ය නිර්මාණය හා අවබෝධය – දෙවන ස්ථානය (කලාප)</li>
+                        <li>සාහිත්‍ය දැනුම මිනුම – තෙවන ස්ථානය (කලාප)</li>
+                        <li>සමාජ විද්‍යාව – ප්‍රථම ස්ථානය (කලාප)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="timeline-item fade-in">
+                <div class="timeline-year">2016</div>
+                <div class="timeline-content">
+                    <h3>2016 Achievements</h3>
+                    <ul>
+                        <li>භාෂා භාවිතය හා අවබෝධය – ප්‍රථම ස්ථානය (කලාප)</li>
+                        <li>පද්‍ය නිර්මාණය හා අවබෝධය – දෙවන ස්ථානය (කලාප)</li>
+                        <li>පද්‍ය නිර්මාණය හා අවබෝධය – දෙවන ස්ථානය (පළාත්)</li>
+                        <li>සමස්ත ලංකා කුසලතා</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="timeline-item fade-in">
+                <div class="timeline-year">2017</div>
+                <div class="timeline-content">
+                    <h3>2017 Achievements</h3>
+                    <ul>
+                        <li>භාෂා භාවිතය හා අවබෝධය – තෙවන ස්ථානය (කලාප)</li>
+                        <li>ගද්‍ය රචනා – තෙවන ස්ථානය (කලාප)</li>
+                        <li>සමාජ විද්‍යාව – තෙවන ස්ථානය (කලාප)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="timeline-item fade-in">
+                <div class="timeline-year">2018</div>
+                <div class="timeline-content">
+                    <h3>2018 Achievements</h3>
+                    <ul>
+                        <li>ගද්‍ය රචනා – තෙවන ස්ථානය (කලාප)</li>
+                        <li>සමාජ විද්‍යාව – ප්‍රථම ස්ථානය (කලාප)</li>
+                        <li>ප්‍රාදේශීය සාහිත්‍ය තරඟාවලිය – දෙවන ස්ථානය</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="timeline-item fade-in">
+                <div class="timeline-year">2019</div>
+                <div class="timeline-content">
+                    <h3>2019 Achievements</h3>
+                    <ul>
+                        <li>පද්‍ය නිර්මාණය – ප්‍රථම ස්ථානය (කලාප)</li>
+                        <li>ගද්‍ය රචනා – ප්‍රථම ස්ථානය (කලාප)</li>
+                        <li>ප්‍රාදේශීය සාහිත්‍ය – ප්‍රථම ස්ථානය</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section id="leadership">
+        <h2 class="section-title fade-in">Leadership <span>Roles</span></h2>
+        <p class="section-subtitle fade-in">Throughout my school years, I have embraced leadership positions that allowed me to serve, inspire, and make a meaningful impact on my school community.</p>
+        
+        <div class="leadership-grid">
+            <div class="leadership-card scale-in">
+                <i class="fas fa-user-shield"></i>
+                <h3>School Prefect</h3>
+                <p>Served as a School Prefect for multiple years, maintaining discipline and setting a positive example for fellow students.</p>
+            </div>
+            
+            <div class="leadership-card scale-in">
+                <i class="fas fa-crown"></i>
+                <h3>Head Prefect</h3>
+                <p>Appointed as Head Prefect in 2019, leading the student body with integrity, responsibility, and dedication.</p>
+            </div>
+            
+            <div class="leadership-card scale-in">
+                <i class="fas fa-leaf"></i>
+                <h3>Environmental Team Leader</h3>
+                <p>Led the Environmental Team, organizing initiatives to promote sustainability and environmental awareness in school.</p>
+            </div>
+            
+            <div class="leadership-card scale-in">
+                <i class="fas fa-chalkboard-user"></i>
+                <h3>Class Monitor</h3>
+                <p>Served as Class Monitor, ensuring smooth classroom operations and fostering a conducive learning environment.</p>
+            </div>
+            
+            <div class="leadership-card scale-in">
+                <i class="fas fa-hands-praying"></i>
+                <h3>Daham Pasala Deputy Head Prefect</h3>
+                <p>Held the position of Deputy Head Prefect at Daham Pasala, demonstrating spiritual leadership and commitment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section class="awards-section" id="awards">
+        <h2 class="section-title fade-in">Honorary <span>Awards</span></h2>
+        <p class="section-subtitle fade-in">Prestigious recognitions and awards received for outstanding contributions and excellence in various fields.</p>
+        
+        <div class="awards-grid">
+            <div class="award-badge scale-in">
+                <i class="fas fa-medal"></i>
+                <h3>තුරුලතා</h3>
+            </div>
+            
+            <div class="award-badge scale-in">
+                <i class="fas fa-trophy"></i>
+                <h3>විහඟ</h3>
+            </div>
+            
+            <div class="award-badge scale-in">
+                <i class="fas fa-award"></i>
+                <h3>පරිසර නියමු</h3>
+            </div>
+            
+            <div class="award-badge scale-in">
+                <i class="fas fa-star"></i>
+                <h3>හරිත වර්ණ</h3>
+            </div>
+            
+            <div class="award-badge scale-in">
+                <i class="fas fa-gem"></i>
+                <h3>රජත පදක්කම්</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sports Section -->
+    <section id="sports">
+        <h2 class="section-title fade-in">Sports <span>& Activities</span></h2>
+        <p class="section-subtitle fade-in">Beyond academics and leadership, sports and extracurricular activities play a vital role in building character and teamwork.</p>
+        
+        <div class="sports-card scale-in">
+            <i class="fas fa-person-running"></i>
+            <h3>Coming Soon</h3>
+            <p>Sports achievements and activities will be updated here soon. Stay tuned for more exciting updates about athletic accomplishments and team participation.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <h2 class="section-title fade-in">Get In <span>Touch</span></h2>
+        <p class="section-subtitle fade-in">Feel free to reach out for collaborations, inquiries, or just to say hello. I would love to hear from you.</p>
+        
+        <div class="contact-container">
+            <div class="contact-info slide-left">
+                <h3>Contact Information</h3>
+                
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong>
+                        pramodyadilrangi1@gmail.com
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Phone</strong>
+                        0766187050
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="contact-form slide-right">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <span>Pramodya Dilrangi</span>. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const navLinkItems = document.querySelectorAll('.nav-link');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        navLinkItems.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Active link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinkItems.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .slide-left, .slide-right, .scale-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Contact form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            alert('Thank you, ' + name + '! Your message has been received. I will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
